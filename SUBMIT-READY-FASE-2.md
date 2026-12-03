@@ -113,8 +113,9 @@ dan https://sepolia.basescan.org/address/0x4f701a8b20c28ec401dea6062969c9ae14df3
   yang aktif by default sudah dimatikan via `update_project`), semua angka di
   screenshot cocok persis dengan §3 (harga 720.659,70; ref 1.044.292,09;
   5 tick 4 BUY + 1 SKIP; total 3.459,8516 DCAT; reserve 0,0235978 / 17.006,000).
-  Bukti: `web/screenshot.png`. Catatan: repo belum di-push ke GitHub (TODO submit-prep
-  terpisah) — deploy dilakukan via Vercel MCP `create_deployment` file inline,
+  Bukti: `web/screenshot.png`. Catatan: repo sudah di GitHub
+  https://github.com/Ipan8/reactive-dca-guard (HEAD 0695a83, sync 3 Des 2026)
+  — deploy dilakukan via Vercel MCP `create_deployment` file inline,
   bukan via Git.
 - [ ] README repo: tambah bagian Fase 2 + tautan explorer (sebagian sudah di
   `DEPLOY-LOG-FASE-1.md`).

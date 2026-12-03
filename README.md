@@ -3,7 +3,7 @@
 Auto-DCA + circuit breaker di atas Reactive Network (track **Set It and Forget It**).
 Repo FRESH, dibangun selama event. Deadline submit: **6 Des 2026 03:00 WIB**.
 
-## Status — Fase 1 SELESAI (20 Nov 2026)
+## Status — Fase 2 + frontend + video SELESAI (20 Nov 2026)
 - ✅ Loop hello-world Lasna→Base Sepolia **terbukti on-chain, latensi ≈ 2 detik**
   (ping 42 → react → pong 42; tx hash lengkap di `DEPLOY-LOG-FASE-1.md`).
 - ✅ Fondasi DCA Guard ter-deploy: AMM sendiri (MiniAMM, kompatibel V2) +
@@ -18,7 +18,9 @@ Repo FRESH, dibangun selama event. Deadline submit: **6 Des 2026 03:00 WIB**.
   callback Fase 2: 0x4f701a8b20c28ec401dea6062969c9ae14df377f (Base Sepolia).
   CRON di-unsubscribe setelah E2E (bisa subscribe ulang). Detail submit:
   `SUBMIT-READY-FASE-2.md`.
-- ⏳ Berikutnya: frontend minimal → video demo <3 menit → submit (deadline 6 Des 2026 03:00 WIB).
+- ✅ Frontend minimal + video demo <3 menit SELESAI 20 Nov 2026 — live demo
+  https://reactive-dca-guard-ipan12.vercel.app/ , video `demo-video-reactive.mp4`
+  (167 dtk, 1280×720). Berikutnya: submit (deadline 6 Des 2026 03:00 WIB).
 
 ## Kontrak (testnet)
 | Kontrak | Chain | Alamat |
@@ -29,8 +31,10 @@ Repo FRESH, dibangun selama event. Deadline submit: **6 Des 2026 03:00 WIB**.
 | MockToken DCAT | Base Sepolia 84532 | 0x7350783c525c902f5dc2e8ddf4170978840269c2 |
 | MiniFactory | Base Sepolia 84532 | 0xa23f5a392aa8b05238cb009098dc14d9b803d7a9 |
 | Pair WETH/DCAT | Base Sepolia 84532 | 0xeb1033094a4716d360a0828cf598cb09adbcf084 |
-| DCAGuardReactive | Lasna 5318007 | 0x314413299c2835fA91e5AC183cc10F0e8aDaA74b |
-| DCAGuardCallback | Base Sepolia 84532 | 0x65c58531814906A70BcCB1c759E630bca7259829 |
+| DCAGuardReactive (Fase 2) | Lasna 5318007 | 0x3669eead32953566cccddd0517c557d4a19d62cb |
+| DCAGuardCallback (Fase 2) | Base Sepolia 84532 | 0x4f701a8b20c28ec401dea6062969c9ae14df377f |
+| DCAGuardReactive (Fase 1, artefak) | Lasna 5318007 | 0x314413299c2835fA91e5AC183cc10F0e8aDaA74b |
+| DCAGuardCallback (Fase 1, artefak) | Base Sepolia 84532 | 0x65c58531814906A70BcCB1c759E630bca7259829 |
 
 ## Build / deploy
 ```bash
@@ -46,6 +50,6 @@ Faucet lREACT: `cast send 0x2afaFD298b23b62760711756088F75B7409f5967 "request(ad
 - MiniAMM dipakai karena stock Uniswap v2-core butuh solc =0.5.16 yang tidak bisa
   dipakai toolchain sandbox ini (lihat DEPLOY-LOG-FASE-1.md §5). Interface-nya
   kompatibel V2 (event `Sync(uint112,uint112)`, `getReserves`, mint/burn/swap, fee 0,3%).
-- CRON100 sengaja belum di-subscribe (`subscribeCron()` owner-only) supaya tidak
-  bakar lREACT sebelum logika tick ada.
+- CRON100 di-subscribe untuk E2E Fase 2 lalu di-unsubscribe setelah 5 tick
+  terbukti (hemat lREACT); subscribe ulang via tombol owner di dashboard.
 - Testnet SAJA. Tidak ada mainnet, tidak ada uang beneran.
